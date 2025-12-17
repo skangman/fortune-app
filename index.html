@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ขอหวยออนไลน์</title>
+    <style>
+      :root {
+        --bg1: #0b1220;
+        --bg2: #2b1b5a;
+        --card: rgba(255, 255, 255, 0.08);
+        --card2: rgba(255, 255, 255, 0.12);
+        --stroke: rgba(255, 255, 255, 0.14);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.65);
+        --muted2: rgba(255, 255, 255, 0.45);
+        --accent: #ff4b63;
+        --accent2: #6b5cff;
+        --ok: #27d17f;
+        --warn: #ffcc66;
+        --bad: #ff5a7a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          "Noto Sans Thai", sans-serif;
+        background: radial-gradient(
+            1200px 700px at 20% 10%,
+            rgba(107, 92, 255, 0.55),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 600px at 80% 20%,
+            rgba(255, 75, 99, 0.45),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 700px at 60% 90%,
+            rgba(39, 209, 127, 0.25),
+            transparent 55%
+          ),
+          linear-gradient(180deg, var(--bg1), var(--bg2));
+        display: grid;
+        place-items: center;
+        padding: 22px;
+      }
+
+      .wrap {
+        width: min(980px, 100%);
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: stretch;
+      }
+
+      @media (max-width: 860px) {
+        .wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: linear-gradient(
+          180deg,
+          var(--card),
+          rgba(255, 255, 255, 0.06)
+        );
+        border: 1px solid var(--stroke);
+        border-radius: 24px;
+        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        overflow: hidden;
+      }
+
+      .header {
+        padding: 22px 22px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 900;
+        letter-spacing: 0.2px;
+        font-size: 28px;
+      }
+
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent2), var(--accent));
+        box-shadow: 0 12px 30px rgba(255, 75, 99, 0.25);
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .chip {
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--stroke);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--muted);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .content {
+        padding: 0 22px 22px;
+      }
+
+      .form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      @media (max-width: 520px) {
+        .form {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .field {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--stroke);
+        border-radius: 16px;
+        padding: 12px 12px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .field label {
+        font-size: 12px;
+        color: var(--muted2);
+        min-width: 52px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        color: var(--text);
+        background: transparent;
+        border: 0;
+        outline: none;
+        font-size: 15px;
+      }
+
+      select option {
+        color: #0b1220;
+      }
+
+      .numberPanel {
+        margin: 16px 0 14px;
+        border-radius: 22px;
+        border: 1px solid var(--stroke);
+        background: radial-gradient(
+            600px 220px at 30% 20%,
+            rgba(255, 75, 99, 0.25),
+            transparent 60%
+          ),
+          radial-gradient(
+            700px 280px at 80% 50%,
+            rgba(107, 92, 255, 0.25),
+            transparent 60%
+          ),
+          rgba(255, 255, 255, 0.06);
+        padding: 18px 16px;
+      }
+
+      .numberTop {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        gap: 10px;
+      }
+
+      .numberTop .hint {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .statusPill {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.8);
+        border: 1px solid var(--stroke);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        padding: 6px 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.5);
+      }
+      .dot.live {
+        background: var(--ok);
+        box-shadow: 0 0 0 4px rgba(39, 209, 127, 0.16);
+      }
+
+      .digits {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+      }
+
+      .digit {
+        height: 64px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(10, 12, 22, 0.35);
+        display: grid;
+        place-items: center;
+        font-size: 32px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      }
+
+      @media (max-width: 520px) {
+        .digit {
+          height: 56px;
+          font-size: 28px;
+        }
+        .digits {
+          gap: 8px;
+        }
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+
+      .btn {
+        border: 0;
+        color: #fff;
+        cursor: pointer;
+        padding: 13px 16px;
+        border-radius: 16px;
+        font-weight: 900;
+        font-size: 15px;
+        letter-spacing: 0.2px;
+        background: linear-gradient(135deg, var(--accent), #ff7a51);
+        box-shadow: 0 18px 40px rgba(255, 75, 99, 0.28);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: transform 0.08s ease, filter 0.2s ease;
+      }
+
+      .btn:hover {
+        filter: brightness(1.06);
+      }
+      .btn:active {
+        transform: translateY(1px) scale(0.99);
+      }
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      .btn2 {
+        border: 1px solid var(--stroke);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        padding: 12px 14px;
+        border-radius: 16px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .msg {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.45;
+        min-height: 22px;
+      }
+
+      .gridRight {
+        padding: 18px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .mini {
+        padding: 16px;
+        border-radius: 20px;
+        border: 1px solid var(--stroke);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .mini h3 {
+        margin: 0 0 8px;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.85);
+        letter-spacing: 0.2px;
+      }
+
+      .kv {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .rowkv {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(0, 0, 0, 0.18);
+      }
+      .rowkv span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .rowkv b {
+        font-size: 13px;
+      }
+
+      .levelTag {
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        font-weight: 900;
+        font-size: 12px;
+      }
+      .level-good {
+        color: var(--ok);
+      }
+      .level-warn {
+        color: var(--warn);
+      }
+      .level-bad {
+        color: var(--bad);
+      }
+
+      .bars {
+        display: grid;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .bar {
+        display: grid;
+        grid-template-columns: 70px 1fr 42px;
+        gap: 10px;
+        align-items: center;
+      }
+      .bar label {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .track {
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+      .fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(107, 92, 255, 0.9),
+          rgba(255, 75, 99, 0.9)
+        );
+        transition: width 520ms ease;
+      }
+      .bar b {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.85);
+        text-align: right;
+      }
+
+      .foot {
+        padding: 14px 22px 20px;
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border-radius: 999px;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        border-top-color: rgba(255, 255, 255, 0.92);
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <section class="card">
+        <div class="header">
+          <div class="brand">
+            <div class="title">
+              <div class="logo">🎲</div>
+              ขอหวยออนไลน์
+            </div>
+            <div class="subtitle">
+              กรอกวันเกิด เลือกโหมด แล้วกด “เขย่าเซียมซี” เพื่อรับเลขเด็ด +
+              เช็คดวงวันนี้
+            </div>
+          </div>
+          <div class="chip" id="chip">พร้อมใช้งาน</div>
+        </div>
+
+        <div class="content">
+          <div class="form">
+            <div class="field">
+              <label>วันเกิด</label>
+              <input id="birth" type="date" />
+            </div>
+            <div class="field">
+              <label>โหมด</label>
+              <select id="focus">
+                <option value="general">ภาพรวม</option>
+                <option value="money">การเงิน</option>
+                <option value="work">การงาน</option>
+                <option value="love">ความรัก</option>
+                <option value="luck">โชคลาภ</option>
+                <option value="health">สุขภาพ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="numberPanel">
+            <div class="numberTop">
+              <div class="hint">เลขเด็ด 6 หลัก (วันนี้)</div>
+              <div class="statusPill">
+                <span class="dot" id="dot"></span>
+                <span id="statusTiny">พร้อมรับเลข</span>
+              </div>
+            </div>
+
+            <div class="digits" id="digits">
+              <div class="digit">0</div>
+              <div class="digit">0</div>
+              <div class="digit">0</div>
+              <div class="digit">0</div>
+              <div class="digit">0</div>
+              <div class="digit">0</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="btn" onclick="shake()">
+              <span id="btnIcon">✨</span>
+              <span id="btnText">เขย่าเซียมซี</span>
+            </button>
+            <button class="btn2" onclick="resetUI()">รีเซ็ต</button>
+          </div>
+
+          <div class="msg" id="msg">
+            ทิป: เลือกโหมด “โชคลาภ” เพื่อเน้นทางเลขมากขึ้น
+          </div>
+        </div>
+
+        <div class="foot" id="disc"></div>
+      </section>
+
+      <aside class="card">
+        <div class="gridRight">
+          <div class="mini">
+            <h3>สรุปดวงวันนี้</h3>
+            <div class="kv">
+              <div class="rowkv">
+                <span>ระดับดวง</span
+                ><b><span class="levelTag" id="levelTag">—</span></b>
+              </div>
+              <div class="rowkv"><span>เลขเด่น</span><b id="digits3">—</b></div>
+              <div class="rowkv"><span>สีเสริม</span><b id="colors">—</b></div>
+              <div class="rowkv"><span>เวลาดี</span><b id="goodTime">—</b></div>
+            </div>
+          </div>
+
+          <div class="mini">
+            <h3>คะแนนแยกหมวด</h3>
+            <div class="bars">
+              <div class="bar">
+                <label>การเงิน</label>
+                <div class="track"><div class="fill" id="barMoney"></div></div>
+                <b id="vMoney">0</b>
+              </div>
+              <div class="bar">
+                <label>การงาน</label>
+                <div class="track"><div class="fill" id="barWork"></div></div>
+                <b id="vWork">0</b>
+              </div>
+              <div class="bar">
+                <label>ความรัก</label>
+                <div class="track"><div class="fill" id="barLove"></div></div>
+                <b id="vLove">0</b>
+              </div>
+              <div class="bar">
+                <label>โชคลาภ</label>
+                <div class="track"><div class="fill" id="barLuck"></div></div>
+                <b id="vLuck">0</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini">
+            <h3>คำแนะนำ</h3>
+            <div class="subtitle" id="insight">—</div>
+          </div>
+
+          <div class="mini" id="amuletBox" style="display: none">
+            <h3>ของมงคลที่แนะนำ (สุ่มจากลิงก์ของคุณ)</h3>
+            <div class="subtitle" id="amuletText"></div>
+            <div class="actions" style="margin-top: 12px">
+              <a
+                class="btn"
+                id="lazadaBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="text-decoration: none"
+              >
+                ✨ รับของมงคลเสริมดวงวันนี้
+              </a>
+            </div>
+            <div
+              class="subtitle"
+              style="margin-top: 10px; color: rgba(255, 255, 255, 0.45)"
+            ></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      function setDigits(str6) {
+        const s = String(str6 || "000000")
+          .padEnd(6, "0")
+          .slice(0, 6);
+        const box = $("digits");
+        box.innerHTML = "";
+        for (const ch of s) {
+          const d = document.createElement("div");
+          d.className = "digit";
+          d.textContent = ch;
+          box.appendChild(d);
+        }
+      }
+
+      function setLoading(isLoading) {
+        const btn = $("btn");
+        const icon = $("btnIcon");
+        const text = $("btnText");
+        const dot = $("dot");
+        const chip = $("chip");
+
+        btn.disabled = isLoading;
+
+        if (isLoading) {
+          icon.innerHTML = '<span class="spinner"></span>';
+          text.textContent = "กำลังอธิฐาน…";
+          dot.classList.add("live");
+          $("statusTiny").textContent = "กำลังสุ่มเลข";
+          chip.textContent = "กำลังประมวลผล";
+        } else {
+          icon.textContent = "✨";
+          text.textContent = "เขย่าเซียมซี";
+          dot.classList.remove("live");
+          $("statusTiny").textContent = "พร้อมรับเลข";
+          chip.textContent = "พร้อมใช้งาน";
+        }
+      }
+
+      function levelClass(level) {
+        if (level === "ดีมาก" || level === "ดี") return "level-good";
+        if (level === "ปานกลาง") return "level-warn";
+        return "level-bad";
+      }
+
+      function setBar(idFill, idVal, value) {
+        const v = Math.max(0, Math.min(99, Number(value || 0)));
+        $(idFill).style.width = v + "%";
+        $(idVal).textContent = v;
+      }
+
+      function resetUI() {
+        setDigits("000000");
+        $("msg").textContent = "ทิป: เลือกโหมด “โชคลาภ” เพื่อเน้นทางเลขมากขึ้น";
+        $("disc").textContent = "";
+        $("levelTag").textContent = "—";
+        $("levelTag").className = "levelTag";
+        $("digits3").textContent = "—";
+        $("colors").textContent = "—";
+        $("goodTime").textContent = "—";
+        $("insight").textContent = "—";
+        setBar("barMoney", "vMoney", 0);
+        setBar("barWork", "vWork", 0);
+        setBar("barLove", "vLove", 0);
+        setBar("barLuck", "vLuck", 0);
+
+        // ✅ ซ่อนของมงคลกลับเหมือนเดิม
+        $("amuletBox").style.display = "none";
+        $("amuletText").textContent = "";
+        $("lazadaBtn").href = "#";
+      }
+
+      // ===== Amulet Affiliate (สุ่ม 1 จาก 5) =====
+      const AMULET_LINKS = [
+        {
+          name: "พระพิฆเนศพร้อมบูชาเสริมดวงและความมงคล",
+          url: "https://s.lazada.co.th/s.ZbZ391?cc",
+        },
+        { name: "พระอุปคุตมหาเถระ", url: "https://s.lazada.co.th/s.ZbZ3nw?cc" },
+        {
+          name: "พระพิฆเนศประทานพร เมตตาธรรม",
+          url: "https://s.lazada.co.th/s.ZbZ3qH?cc",
+        },
+        { name: "พญานาค", url: "https://s.lazada.co.th/s.ZbZ3E7?cc" },
+        {
+          name: "องค์พระพิฆเนศเทพแห่งความสำเร็จ",
+          url: "https://s.lazada.co.th/s.ZbZebz?cc",
+        },
+      ];
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function showRandomAmulet(focus) {
+        const item = pickRandom(AMULET_LINKS);
+
+        $("amuletBox").style.display = "block";
+        $("amuletText").textContent = item.name;
+        $("lazadaBtn").href = item.url;
+
+        // CTA เปลี่ยนตามโหมดนิดหน่อย (เพิ่ม conversion)
+        const ctaMap = {
+          luck: "🍀 รับของมงคลเรียกโชควันนี้",
+          money: "💸 รับของมงคลเรียกทรัพย์วันนี้",
+          work: "🚀 รับของมงคลเสริมงานให้ปัง",
+          love: "💖 รับของมงคลเสริมเสน่ห์วันนี้",
+          health: "🌿 รับของมงคลเสริมพลังวันนี้",
+          general: "✨ รับของมงคลเสริมดวงวันนี้",
+        };
+        $("lazadaBtn").textContent = ctaMap[focus] || ctaMap.general;
+      }
+
+      async function shake() {
+        const birth = $("birth").value;
+        const focus = $("focus").value;
+
+        if (!birth) {
+          $("msg").textContent = "กรุณาเลือกวันเกิดก่อน";
+          return;
+        }
+
+        setLoading(true);
+        setDigits("000000");
+        $("msg").textContent = "กำลังอธิฐานขอเลขเด็ด…";
+        $("disc").textContent = "";
+
+        await new Promise((r) => setTimeout(r, 950));
+
+        try {
+          const res = await fetch("/api/fortune", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ birth, focus }),
+          });
+
+          const data = await res.json();
+
+          if (!data.ok) {
+            $("msg").textContent = data.msg || "เกิดข้อผิดพลาด";
+            return;
+          }
+
+          setDigits(data.lucky.main6);
+
+          const level = data.scores.level;
+          $("levelTag").textContent = level;
+          $("levelTag").className = "levelTag " + levelClass(level);
+
+          $("digits3").textContent = (data.lucky.digits3 || []).join(" ");
+          $("colors").textContent = (data.lucky.colors || []).join(" / ");
+          $("goodTime").textContent = data.lucky.goodTime || "—";
+
+          setBar("barMoney", "vMoney", data.scores.money);
+          setBar("barWork", "vWork", data.scores.work);
+          setBar("barLove", "vLove", data.scores.love);
+          setBar("barLuck", "vLuck", data.scores.luck);
+
+          $("insight").textContent =
+            (data.message && (data.message.insight || data.message.caution)) ||
+            "—";
+
+          $("msg").textContent = `อธิฐานสำเร็จ! วันนี้โหมด “${
+            data.focusLabel
+          }” | เลขเด่น ${(data.lucky.digits3 || []).join(" ")}`;
+
+          $("disc").textContent = data.disclaimer || "";
+
+          // ✅ สำคัญ: โชว์ของมงคลหลังเขย่าเท่านั้น + สุ่มลิงก์ affiliate
+          showRandomAmulet(focus);
+        } catch (e) {
+          $("msg").textContent =
+            "เรียก API ไม่ได้ (เช็คว่า server ยังรันอยู่ไหม)";
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      // init
+      resetUI();
+    </script>
+  </body>
+</html>
